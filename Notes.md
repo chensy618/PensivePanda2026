@@ -168,3 +168,56 @@ Characteristics:
 - Theoretical connection to epistemic uncertainty → with infinite data, the posterior collapses to a point estimate
 - Simple but expensive :(
 
+## Evaluating uncertainty quantification
+
+### Evaluation approach: error detection
+
+Core idea: a good uncertainty score correlates with model error — highly uncertain → model more likely to be wrong.
+
+1. Uncertainty score is used as an error detector: treat error detection as a binary classification problem (correct vs. incorrect predictions), with the uncertainty score as the classifier score.
+2. Evaluate with standard classification metrics over this correct/incorrect labelling.
+
+Uncertainty metric: AUROC (area under the ROC curve — probability that a randomly chosen error receives a higher uncertainty score than a randomly chosen correct prediction).
+
+### Selective prediction
+
+The model only predicts where it is confident: the most uncertain samples are deferred (e.g. to a human expert), and accuracy is measured on the retained samples as a function of the deferral rate.
+
+"Oracle" version → defer using the true errors (perfect uncertainty ordering: misclassified samples are deferred first) — an upper bound to compare against.
+
+### Selective prediction: metrics
+
+- **Area under the deferral curve** — plot accuracy on the retained samples against the deferral rate; the area summarizes performance across all deferral rates.
+- **Accuracy at fixed deferral rate** — accuracy on the retained samples after deferring a fixed fraction of the most uncertain samples.
+- **Deferral rate at fixed accuracy** — the fraction of samples that must be deferred to reach a target accuracy.
+
+### Evaluation approach: out-of-distribution detection
+
+Core idea: a good uncertainty score should detect distribution shifts — high uncertainty → data point is likely out of distribution (OOD).
+
+Uncertainty score is used as an OOD detector: treat OOD detection as a classification problem (in-distribution vs. OOD).
+
+OOD metrics:
+- Area under the ROC curve (AUROC)
+- Also common: AUPRC (area under the precision–recall curve) and FPR@95%TPR (false-positive rate at the threshold where the true-positive rate is 95%)
+
+### Evaluation approach: alignment with human uncertainty
+
+Core idea: a good uncertainty score should reflect human uncertainty — high uncertainty → humans are also unsure.
+
+Requires multiple annotators or soft ground truth → practical limitation. In practice, most work is in segmentation.
+
+### Evaluation gaps
+
+- Risk-based decision making:
+  - Segmentation uncertainty could affect margins (e.g. safety margins around a segmented structure in treatment planning)
+  - Uncertainty-based triage: 1. immediate action, 2. order further test, 3. monitoring only
+- Uncertainty quantification techniques are usually not evaluated on risk-based decision-making ability → evaluation gap.
+
+### Evaluation approaches — summary
+
+- Calibration
+- Error detection
+- Out-of-distribution detection
+- Alignment with human uncertainty
+- Underexplored: evaluation in risk-based decision making
