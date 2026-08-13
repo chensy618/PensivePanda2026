@@ -1,0 +1,33 @@
+Starting job 1862557 on gpu-1-50 on Olivia at Tue Aug 11 14:19:44 CEST 2026
+
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) init-NRIS
+wrote /cluster/home/siyan/github/PensivePanda2026/submission.csv (8322 rows, 57 classes, T=3.3462)
+
+Submission written to: /cluster/home/siyan/github/PensivePanda2026/submission.csv
+
+Job 1862557 consumed 0.0 billing hours and 0.0 GPU hours from project nn8106k.
+
+Submitted 2026-08-11T14:19:41; waited 3.0 seconds in the queue after becoming eligible to run.
+
+Requested wallclock time: 30.0 minutes
+Elapsed wallclock time:   19.0 seconds
+
+Job exited normally.
+
+Task and CPU statistics:
+ID             CPUs  Tasks  CPU util                Start  Elapsed  Exit status
+1862557           4            0.0 %  2026-08-11T14:19:44   19.0 s  0
+1862557.batch     4      1    46.0 %  2026-08-11T14:19:44   19.0 s  0
+
+Used CPU time:   34.9 CPU seconds
+Unused CPU time: 41.1 CPU seconds
+
+Memory statistics, in GiB:
+ID              Alloc   Usage
+1862557          32.0        
+1862557.batch    32.0    12.5
+
+Job 1862557 completed at Tue Aug 11 14:20:03 CEST 2026

@@ -1,0 +1,8 @@
+# Deps for the analysis notebook's own standalone venv (script/install_notebook_env.slurm).
+# The notebook only reads JSON/CSV -- no torch needed -- so this is kept separate
+# from student/requirements.txt (which stays exactly what README.md documents)
+# and from the training venv (which is aarch64-only; this one is plain x86_64).
+pandas
+matplotlib
+jupyter
+ipykernel
